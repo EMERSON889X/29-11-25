@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta de amor — 29/11/25</title>
+  <style>
+    :root{
+      --bg:#0b0710;
+      --panel:#fdeef9;
+      --accent:#8a4fff;
+      --orchid1:#c17bff;
+      --orchid2:#6a2bff;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background: linear-gradient(180deg,#0c0712 0%, #1a0f2a 100%);color:#111}
+
+    /* botón de fecha (portada) */
+    .date-btn{pointer-events:auto;background:linear-gradient(180deg,var(--accent),#6a2bff);border:none;color:white;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(106,43,255,0.28);cursor:pointer;font-size:16px}
+
+    /* contenedor de orquídeas */
+    .orchids-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+
+    /* una orquídea simplificada en CSS */
+    .orchid{
+      position:absolute;
+      width:34px;
+      height:34px;
+      pointer-events:none;
+      transform-origin:center;
+      opacity:0.95;
+      /* la apariencia base se aplica inline para variar colores/sizes */
+      border-radius: 12% 38% 50% 12% / 28% 20% 48% 40%;
+      box-shadow: 0 4px 10px rgba(106,43,255,0.12) inset;
+    }
+
+    /* carta */
+    .stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:min(880px,94vw);background:linear-gradient(180deg,var(--panel),#fff);border-radius:18px;padding:36px 42px;box-shadow:0 12px 40px rgba(2,2,12,0.6);position:relative;z-index:10}
+    .card::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);pointer-events:none}
+    .header{display:flex;align-items:center;gap:16px}
+    .heart{width:56px;height:56px;border-radius:14px;background:linear-gradient(180deg,#ffd6f6,#e8b8ff);display:flex;align-items:center;justify-content:center;font-size:22px}
+    .title{font-family: 'Segoe Script', 'Brush Script MT', cursive;font-size:22px;color:#3a1056}
+
+    .letter{margin-top:18px;font-size:18px;line-height:1.62;color:#241224}
+
+    .signature{margin-top:26px;text-align:right;font-weight:700;color:#4b1a66}
+
+    /* efecto suave en fondo */
+    .bg-stars{position:fixed;inset:0;z-index:0;opacity:0.08;mix-blend-mode:screen;filter:blur(6px)}
+
+    /* animaciones */
+    @keyframes fall{0%{transform:translateY(-10vh) rotate(0deg) translateX(0)}
+                  100%{transform:translateY(120vh) rotate(720deg) translateX(80px)}}
+
+    @media (max-width:520px){.card{padding:22px}.letter{font-size:16px}}
+  </style>
+</head>
+<body>
+  <!-- Pantalla inicial: portada con solo el botón -->
+  <div id="intro" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:200;background:linear-gradient(180deg,#0c0712 0%, #1a0f2a 100%);">
+    <button class="date-btn" id="enterBtn" style="font-size:24px; padding:18px 34px;">29/11/25</button>
+  </div>
+
+  <!-- capa donde caerán las orquídeas CSS -->
+  <div class="orchids-layer" id="orchids"></div>
+
+  <div class="stage">
+    <article class="card" role="article">
+      <div class="header">
+        <div class="heart">❤</div>
+        <div>
+          <div class="title">Para el amor de mi vida</div>
+          <div style="font-size:13px;color:#6b4b74;margin-top:4px">Hoy cumplimos <strong>1 año y 8 meses</strong> — Te doy este pequeño regalo con lo más sincero de mi alma.</div>
+        </div>
+      </div>
+
+      <div class="letter" id="letter">
+        Te Amo, es una palabra que hasta se me queda corta para lo que siento por ti.
+        <br><br>
+        Pero si hablamos del te amo, te amo con intensidad pero sin prisa.
+        <br><br>
+        De verdad te amo, aunque muchas veces no te lo demuestre, te amo, aunque más de una vez lo dudes, te amo, te amo con sinceridad y en la extensión de toda la palabra te amo.
+        <br><br>
+        No te amo solo por decirlo, te amo por lo que eres y quien eres, te amo por el tiempo que llevamos juntos, te amo porque sin importar que pase estamos el uno para el otro.
+        <br><br>
+        Te amo en tu paz.<br>
+        Te amo en tu caos.<br>
+        Te amo en tu tristeza.<br>
+        Te amo en tu alegría.
+        <br><br>
+        Llegaste y te apoderaste de todo mi amor, jamás creí volver a amar a alguien con tanta intensidad y pureza, jamás imaginé poder volverme a enamorar, pero llegaste a mi vida y me demostraste que estaba en error.
+        <br><br>
+        De pronto fuiste el motivo de que todas esas canciones de amor tomaran sentido, de pronto todas esas tonterías cursis dejaron de serlo, cambiaste la perspectiva de mi mundo, y tú te volviste mi mundo.
+        <br><br>
+        A veces no sé si realmente te merezco, no creo que merezca a una chica tan linda en mi vida y no solo de apariencia, sino también de personalidad y por fortuna poderte llamar "Amor".
+        <br><br>
+        Quiero ser tu vida, algo más que un simple instante, quiero ser tu vida y un recuerdo constante, quiero que me dejes amarte como nadie nunca te ha amado, quiero que me dejes conocerte y aprender de ti.
+        <br><br>
+        Recuerda que te amo infinitamente y te seguiré amando hoy, mañana y siempre.
+        <br><br>
+        <div class="signature">Te amo Rubidia</div>
+      </div>
+
+    </article>
+  </div>
+
+  <div class="bg-stars"></div>
+
+  <script>
+    // referencia a la capa de orquídeas
+    const orchidsLayer = document.getElementById('orchids');
+
+    // crea una orquídea (representación CSS) y la añade a la capa
+    function createOrchid(){
+      const el = document.createElement('span');
+      el.className = 'orchid';
+
+      // tamaño aleatorio
+      const size = Math.random()*24 + 18; // 18 - 42px
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+
+      // posición horizontal inicial
+      const left = Math.random()*100; // vw
+      el.style.left = left + 'vw';
+      el.style.top = '-6vh';
+
+      // color gradient ligero para variar
+      const r = Math.random();
+      if(r < 0.5){
+        el.style.background = `radial-gradient(circle at 35% 30%, var(--orchid1), var(--orchid2))`;
+      } else {
+        el.style.background = `radial-gradient(circle at 40% 40%, #d7a1ff, #8a4fff)`;
+      }
+
+      // rotación inicial
+      el.style.transform = `rotate(${Math.random()*360}deg)`;
+
+      // duración y animación usando transition + requestAnimationFrame for better control
+      const duration = Math.random()*6 + 8; // seconds
+
+      // define a unique animation via inline style
+      el.style.transition = `transform ${duration}s linear, top ${duration}s linear, left ${duration}s linear, opacity ${duration/2}s linear`;
+
+      orchidsLayer.appendChild(el);
+
+      // trigger the falling movement on the next frame
+      requestAnimationFrame(()=>{
+        // shift horizontally a bit while falling
+        const drift = (Math.random()*160 - 80); // -80px .. +80px
+        el.style.left = `calc(${left}vw + ${drift}px)`;
+        el.style.top = '120vh';
+        el.style.transform = `rotate(${Math.random()*1080 - 540}deg) translateY(0)`;
+        // fade a little near the end
+        setTimeout(()=> el.style.opacity = '0.06', (duration-0.8)*1000);
+      });
+
+      // cleanup after animation completes
+      setTimeout(()=>{ el.remove(); }, (duration+0.6)*1000);
+    }
+
+    // spawn periódicamente orquídeas mientras la carta esté visible
+    let spawnInterval = null;
+
+    function startSpawning(){
+      if(spawnInterval) return;
+      spawnInterval = setInterval(createOrchid, 350);
+    }
+
+    function stopSpawning(){
+      if(spawnInterval) { clearInterval(spawnInterval); spawnInterval = null; }
+    }
+
+    // Portada: al hacer click se quita la intro y se inicia el efecto
+    document.getElementById('enterBtn').addEventListener('click', ()=>{
+      const intro = document.getElementById('intro');
+      const flash = document.createElement('div');
+      flash.style.position = 'fixed'; flash.style.left = '50%'; flash.style.top = '50%';
+      flash.style.transform = 'translate(-50%,-50%)';
+      flash.style.width = '14vw'; flash.style.height = '14vw';
+      flash.style.borderRadius = '50%'; flash.style.pointerEvents='none';
+      flash.style.background = 'radial-gradient(circle, rgba(255,240,255,0.35), rgba(140,70,255,0.06))';
+      flash.style.zIndex = 1000; document.body.appendChild(flash);
+
+      intro.style.transition = 'opacity 0.8s ease';
+      intro.style.opacity = '0';
+      setTimeout(()=> intro.remove(), 850);
+
+      // iniciar lluvia de orquídeas y hacer scroll
+      setTimeout(()=>{
+        flash.remove();
+        startSpawning();
+        document.querySelector('.stage').scrollIntoView({behavior:'smooth'});
+      }, 550);
+    });
+
+    // inicial: pequeña ráfaga para que no se vea vacío si la portada se cierra rápido
+    // (pero no iniciar el interval hasta que se presione enter)
+    // for loop left as a gentle visual test when spawning starts
+
+    // seguridad: si el usuario vuelve a la portada o recarga, asegura que no queden intervalos duplicados
+    window.addEventListener('beforeunload', ()=>{ stopSpawning(); });
+  </script>
+</body>
+</html>
